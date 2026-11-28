@@ -80,6 +80,30 @@ const date = new Date();
 console.log(date.toLocaleTimeString()); 
 */
 
+export let products = [];
+
+export function loadProducts(renderProductsGrid) { // the parameter is a function
+  const xhr = new XMLHttpRequest();
+
+  xhr.addEventListener('load', () =>{
+    products = JSON.parse(xhr.response).map((productDetails) => { //coverting all the products from regular objects to prodcut class 
+      if (productDetails.type === 'clothing') {
+        return new Clothing(productDetails);
+      } else if (productDetails.type === 'appliance') {
+        return new Appliance(productDetails);
+      }
+      return new Product(productDetails);
+      });
+
+      renderProductsGrid();
+  });
+
+  xhr.open('GET', 'https://supersimplebackend.dev/products');
+  xhr.send();
+}
+
+// loading from here
+/*
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -769,4 +793,4 @@ export const products = [
   }
   return new Product(productDetails);
 });
-
+*/
