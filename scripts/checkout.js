@@ -6,14 +6,22 @@ import { loadProducts, loadProductsFetch } from "../data/products.js";
 import { loadCart } from "../data/cart.js";
 
 async function loadPage() {
+    try { // error handling
 
-    await loadProductsFetch();
+        // throw 'error'; => manually creating an error in syncronously
+        
+        await loadProductsFetch();
 
-    const value = await new Promise((resolve) => {
-        loadCart(() => {
-            resolve();
+        const value = await new Promise((resolve, reject) => {
+            loadCart(() => {
+                // reject('error'); => manually creating an error in asyncronously
+                resolve();
+            });
         });
-    });
+
+    } catch (error) {
+        console.log('unexpected error. Please try again later.');
+    }
 
     renderOrderSummary();
 

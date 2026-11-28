@@ -96,7 +96,9 @@ export function loadProductsFetch() {
       }
       return new Product(productDetails);
       });
-  });
+  }).catch((error) => { // error handling
+    console.log('unexpected error. Please try again later.');
+  })
 
   return promise;
 }
@@ -115,6 +117,10 @@ export function loadProducts(renderProductsGrid) { // the parameter is a functio
       });
 
       renderProductsGrid();
+  });
+
+  xhr.addEventListener('error',() => { //error handling
+    console.log('unexpected error. Please try again later.');
   });
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
