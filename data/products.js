@@ -80,6 +80,8 @@ const date = new Date();
 console.log(date.toLocaleTimeString()); 
 */
 
+// loading products from the backend GET
+
 export let products = [];
 
 export function loadProducts(renderProductsGrid) { // the parameter is a function
@@ -102,7 +104,7 @@ export function loadProducts(renderProductsGrid) { // the parameter is a functio
   xhr.send();
 }
 
-// loading from here
+//products loading from here
 /*
 export const products = [
   {
