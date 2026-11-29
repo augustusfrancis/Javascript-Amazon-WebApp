@@ -3,7 +3,7 @@ import { renderPaymentSummary } from "./checkout/paymentSummary.js";
 // import '../data/cart-class.js';  // to run everything
 // import '../data/backend-practise.js';
 import { loadProducts, loadProductsFetch } from "../data/products.js";
-import { loadCart } from "../data/cart.js";
+import { loadCart, loadCartFetch } from "../data/cart.js";
 
 async function loadPage() {
     try { // error handling
@@ -12,12 +12,7 @@ async function loadPage() {
         
         await loadProductsFetch();
 
-        const value = await new Promise((resolve, reject) => {
-            loadCart(() => {
-                // reject('error'); => manually creating an error in asyncronously
-                resolve();
-            });
-        });
+        await loadCartFetch();
 
     } catch (error) {
         console.log('unexpected error. Please try again later.');

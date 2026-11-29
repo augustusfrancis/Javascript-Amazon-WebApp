@@ -91,3 +91,15 @@ export function loadCart(func) { // the parameter is a function
   xhr.open('GET', 'https://supersimplebackend.dev/cart');
   xhr.send();
 }
+
+// async/await version using Fetch API
+export async function loadCartFetch() {
+  try {
+    const response = await fetch('https://supersimplebackend.dev/cart');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Failed to load cart:', error);
+    return null;
+  }
+}
